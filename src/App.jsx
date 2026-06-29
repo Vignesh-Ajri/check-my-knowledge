@@ -14,3 +14,11 @@ function App() {
               Check My Knowledge
             </h1>
           </div>
+        </header>
+        <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-8">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/topic/:technology/:topic" element={<TopicPage />} />
+            <Route path="/quiz/:technology/:topic" element={<QuizPage />} />
+            <Route path="/result" element={<ResultPage />} />
+          </Routes>
