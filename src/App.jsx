@@ -22,3 +22,7 @@ function App() {
             <Route path="/quiz/:technology/:topic" element={<QuizPage />} />
             <Route path="/result" element={<ResultPage />} />
           </Routes>
+        </main>
+      </div>
+    </Router>
+  );
