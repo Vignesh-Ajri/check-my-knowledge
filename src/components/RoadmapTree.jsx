@@ -49,3 +49,14 @@ const RoadmapTree = () => {
                           className="text-left w-full px-4 py-2 rounded-md text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors focus:outline-none"
                         >
                           {topic.title}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm text-gray-400 italic ml-8 py-2">No topics available yet.</p>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
