@@ -13,3 +13,11 @@
                 "Dedicated Hosts"
             ],
             "answer": 1,
+            "explanation": "Spot instances offer up to 90% discount compared to On-Demand prices."
+        },
+        {
+            "id": 2,
+            "type": "truefalse",
+            "question": "You can change the instance type of an EC2 instance while it is running.",
+            "options": [
+                "True",
