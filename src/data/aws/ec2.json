@@ -5,3 +5,11 @@
         {
             "id": 1,
             "type": "mcq",
+            "question": "Which pricing model provides the most significant discount for EC2 instances?",
+            "options": [
+                "On-Demand",
+                "Spot Instances",
+                "Reserved Instances",
+                "Dedicated Hosts"
+            ],
+            "answer": 1,
