@@ -5,3 +5,11 @@
         {
             "id": 1,
             "type": "mcq",
+            "question": "Which AWS service manages permissions?",
+            "options": [
+                "EC2",
+                "IAM",
+                "S3",
+                "Lambda"
+            ],
+            "answer": 1,
