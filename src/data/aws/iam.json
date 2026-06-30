@@ -1,0 +1,7 @@
+{
+    "title": "Identity and Access Management",
+    "description": "Manage users, groups, permissions and authentication.",
+    "questions": [
+        {
+            "id": 1,
+            "type": "mcq",
