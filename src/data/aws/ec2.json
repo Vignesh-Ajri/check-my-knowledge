@@ -1,0 +1,7 @@
+{
+    "title": "Elastic Compute Cloud",
+    "description": "Secure and resizable compute capacity in the cloud.",
+    "questions": [
+        {
+            "id": 1,
+            "type": "mcq",
