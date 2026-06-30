@@ -60,3 +60,9 @@ const RoadmapTree = () => {
             )}
           </div>
         ))}
+      </div>
+    </div>
+  );
+};
+
+export default RoadmapTree;
