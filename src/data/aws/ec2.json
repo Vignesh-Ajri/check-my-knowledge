@@ -25,3 +25,6 @@
             ],
             "answer": 1,
             "explanation": "You must stop the instance before changing its type."
+        }
+    ]
+}
