@@ -13,3 +13,11 @@
                 "Lambda"
             ],
             "answer": 1,
+            "explanation": "IAM manages authentication and authorization."
+        },
+        {
+            "id": 2,
+            "type": "truefalse",
+            "question": "IAM is a regional service.",
+            "options": [
+                "True",
