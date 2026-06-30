@@ -21,3 +21,7 @@
             "question": "You can change the instance type of an EC2 instance while it is running.",
             "options": [
                 "True",
+                "False"
+            ],
+            "answer": 1,
+            "explanation": "You must stop the instance before changing its type."
