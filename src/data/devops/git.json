@@ -5,3 +5,11 @@
         {
             "id": 1,
             "type": "mcq",
+            "question": "Which command is used to stage a file in Git?",
+            "options": [
+                "git commit",
+                "git add",
+                "git push",
+                "git stage"
+            ],
+            "answer": 1,
