@@ -13,3 +13,11 @@
                 "git stage"
             ],
             "answer": 1,
+            "explanation": "git add is used to move changes to the staging area."
+        },
+        {
+            "id": 2,
+            "type": "truefalse",
+            "question": "Git and GitHub are the same thing.",
+            "options": [
+                "True",
