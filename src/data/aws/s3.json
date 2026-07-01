@@ -21,3 +21,10 @@
             "question": "S3 bucket names must be globally unique.",
             "options": [
                 "True",
+                "False"
+            ],
+            "answer": 0,
+            "explanation": "Bucket names must be globally unique across all AWS accounts."
+        }
+    ]
+}
