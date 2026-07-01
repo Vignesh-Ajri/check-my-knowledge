@@ -5,3 +5,11 @@
         {
             "id": 1,
             "type": "mcq",
+            "question": "What is the maximum size of a single object in S3?",
+            "options": [
+                "5 GB",
+                "5 TB",
+                "1 TB",
+                "Unlimited"
+            ],
+            "answer": 1,
