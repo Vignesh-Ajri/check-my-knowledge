@@ -7,3 +7,13 @@
             "topics": [
                 {
                     "id": "iam",
+                    "title": "IAM"
+                },
+                {
+                    "id": "ec2",
+                    "title": "EC2"
+                },
+                {
+                    "id": "s3",
+                    "title": "S3"
+                }
