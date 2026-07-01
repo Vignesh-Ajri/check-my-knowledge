@@ -1,0 +1,9 @@
+{
+    "technologies": [
+        {
+            "id": "aws",
+            "title": "AWS",
+            "description": "Amazon Web Services",
+            "topics": [
+                {
+                    "id": "iam",
