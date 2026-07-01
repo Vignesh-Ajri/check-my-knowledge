@@ -13,3 +13,11 @@
                 "Unlimited"
             ],
             "answer": 1,
+            "explanation": "A single object can be up to 5 TB in size."
+        },
+        {
+            "id": 2,
+            "type": "truefalse",
+            "question": "S3 bucket names must be globally unique.",
+            "options": [
+                "True",
