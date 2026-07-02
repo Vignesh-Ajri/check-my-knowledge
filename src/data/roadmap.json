@@ -17,3 +17,13 @@
                     "id": "s3",
                     "title": "S3"
                 }
+            ]
+        },
+        {
+            "id": "devops",
+            "title": "DevOps",
+            "topics": [
+                {
+                    "id": "git",
+                    "title": "Git"
+                }
