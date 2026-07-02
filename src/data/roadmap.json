@@ -27,3 +27,12 @@
                     "id": "git",
                     "title": "Git"
                 }
+            ]
+        },
+        {
+            "id": "ml",
+            "title": "Machine Learning",
+            "topics": []
+        }
+    ]
+}
