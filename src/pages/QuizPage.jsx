@@ -122,3 +122,65 @@ const QuizPage = () => {
                     ? 'border-blue-500 bg-blue-50 text-blue-800 font-medium'
                     : 'border-gray-200 hover:bg-gray-50 text-gray-700'
                 }`}
+              >
+                <input
+                  type="radio"
+                  name={`question-${currentQ.id}`}
+                  checked={userAnswers[currentQ.id] === optIdx}
+                  onChange={() => handleAnswerSelect(optIdx)}
+                  className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 mr-4"
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex justify-between items-center bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+          <button
+            onClick={handlePrev}
+            disabled={currentIndex === 0}
+            className="px-6 py-2.5 rounded-lg text-gray-600 font-medium hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            Previous
+          </button>
+          
+          {currentIndex === questions.length - 1 ? (
+            <button
+              onClick={attemptSubmit}
+              className="px-8 py-2.5 rounded-lg bg-green-600 text-white font-medium hover:bg-green-700 transition-colors shadow-sm"
+            >
+              Submit
+            </button>
+          ) : (
+            <button
+              onClick={handleNext}
+              className="px-8 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
+            >
+              Next
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Palette Sidebar */}
+      <div className="md:w-64 space-y-4">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Question Palette</h3>
+          
+          <div className="grid grid-cols-5 gap-2 mb-6">
+            {questions.map((q, idx) => {
+              const status = getQuestionStatus(q.id, visitedQuestions, userAnswers);
+              let colorClass = 'bg-gray-100 text-gray-500 border-transparent'; // not-visited
+              if (status === 'answered') {
+                colorClass = 'bg-green-100 text-green-700 border-green-200';
+              } else if (status === 'visited') {
+                colorClass = 'bg-blue-100 text-blue-700 border-blue-200';
+              }
+              
+              const isCurrent = idx === currentIndex;
+              
+              return (
+                <button
+                  key={q.id}
+                  onClick={() => jumpToQuestion(idx)}
