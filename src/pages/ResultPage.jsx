@@ -35,3 +35,40 @@ const ResultPage = () => {
         <h2 className="text-sm font-bold text-gray-400 uppercase tracking-widest">{topicTitle}</h2>
         <div className="flex justify-center items-center py-4">
           <Award className={`w-16 h-16 ${percentage >= 80 ? 'text-yellow-500' : 'text-blue-500'} mr-4`} />
+          <div className="text-6xl font-extrabold text-gray-900">
+            {correct} <span className="text-3xl text-gray-400 font-medium">/ {total}</span>
+          </div>
+        </div>
+        
+        <div className="flex justify-center space-x-12 pt-4 border-t border-gray-50">
+          <div>
+            <div className="text-2xl font-bold text-gray-800">{percentage}%</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wider">Score</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-green-500">{correct}</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wider">Correct</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-red-500">{wrong + (total - correct - wrong)}</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wider">Incorrect</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <button
+          onClick={handleRetry}
+          className="flex items-center justify-center px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
+        >
+          <RefreshCw className="w-5 h-5 mr-2" />
+          Retry Check
+        </button>
+        <Link
+          to="/"
+          className="flex items-center justify-center px-8 py-3 bg-white text-gray-700 border border-gray-200 font-medium rounded-lg hover:bg-gray-50 transition-colors shadow-sm"
+        >
+          <ArrowLeft className="w-5 h-5 mr-2" />
+          Back to Roadmap
+        </Link>
