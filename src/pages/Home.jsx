@@ -12,3 +12,7 @@ const Home = () => {
       </div>
       <RoadmapTree />
     </div>
+  );
+};
+
+export default Home;
