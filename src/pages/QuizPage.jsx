@@ -184,3 +184,64 @@ const QuizPage = () => {
                 <button
                   key={q.id}
                   onClick={() => jumpToQuestion(idx)}
+                  className={`w-10 h-10 flex items-center justify-center rounded-md font-medium text-sm border transition-all ${colorClass} ${
+                    isCurrent ? 'ring-2 ring-blue-500 ring-offset-1 scale-110 shadow-sm' : 'hover:opacity-80'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
+          
+          <div className="space-y-2 text-sm text-gray-600">
+            <div className="flex items-center"><div className="w-3 h-3 rounded-full bg-gray-200 mr-2"></div> Not Visited</div>
+            <div className="flex items-center"><div className="w-3 h-3 rounded-full bg-blue-200 mr-2"></div> Visited</div>
+            <div className="flex items-center"><div className="w-3 h-3 rounded-full bg-green-300 mr-2"></div> Answered</div>
+          </div>
+        </div>
+        
+        {/* Mobile Submit Button (Optional layout shift) */}
+        <div className="md:hidden">
+          <button
+            onClick={attemptSubmit}
+            className="w-full px-8 py-3 rounded-xl bg-gray-800 text-white font-semibold hover:bg-gray-900 transition-colors shadow-sm"
+          >
+            Submit Answers
+          </button>
+        </div>
+      </div>
+
+      {/* Confirmation Modal */}
+      {showSubmitConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm">
+          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 animate-in fade-in zoom-in duration-200">
+            <div className="flex items-center mb-4 text-amber-500">
+              <AlertCircle className="w-8 h-8 mr-3" />
+              <h3 className="text-xl font-semibold text-gray-900">Unanswered Questions</h3>
+            </div>
+            <p className="text-gray-600 mb-6">
+              You still have {questions.length - Object.keys(userAnswers).length} unanswered question(s). Do you still want to submit?
+            </p>
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => setShowSubmitConfirm(false)}
+                className="px-5 py-2.5 rounded-lg border border-gray-200 text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={finalizeSubmit}
+                className="px-5 py-2.5 rounded-lg bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"
+              >
+                Yes, Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default QuizPage;
