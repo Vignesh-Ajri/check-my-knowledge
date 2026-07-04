@@ -42,3 +42,17 @@ export function calculateScore(questions, userAnswers) {
 
   return { correct, wrong, total: questions.length };
 }
+
+/**
+ * Determines the status of a specific question.
+ * Returns: 'not-visited', 'visited', or 'answered'
+ */
+export function getQuestionStatus(questionId, visitedQuestions, userAnswers) {
+  if (userAnswers[questionId] !== undefined) {
+    return 'answered';
+  }
+  if (visitedQuestions.has(questionId)) {
+    return 'visited';
+  }
+  return 'not-visited';
+}
