@@ -72,3 +72,40 @@ const ResultPage = () => {
           <ArrowLeft className="w-5 h-5 mr-2" />
           Back to Roadmap
         </Link>
+      </div>
+
+      {/* Review Section */}
+      <div className="space-y-6">
+        <h3 className="text-2xl font-bold text-gray-800 px-2">Detailed Review</h3>
+        
+        {questions.map((q, idx) => {
+          const userAnswerIdx = userAnswers[q.id];
+          const isCorrect = userAnswerIdx === q.answer;
+          const notAnswered = userAnswerIdx === undefined;
+
+          return (
+            <div 
+              key={q.id} 
+              className={`bg-white rounded-xl shadow-sm border p-6 transition-colors ${
+                isCorrect ? 'border-l-4 border-l-green-500' : 'border-l-4 border-l-red-500'
+              }`}
+            >
+              <div className="flex items-start justify-between mb-4">
+                <h4 className="text-lg font-medium text-gray-900 pr-8">
+                  <span className="text-gray-400 mr-2">{idx + 1}.</span> {q.question}
+                </h4>
+                {isCorrect ? (
+                  <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0" />
+                ) : (
+                  <XCircle className="w-6 h-6 text-red-500 flex-shrink-0" />
+                )}
+              </div>
+
+              <div className="space-y-2 mb-4 pl-6">
+                {q.options.map((option, optIdx) => {
+                  const isUserPick = userAnswerIdx === optIdx;
+                  const isActualAnswer = q.answer === optIdx;
+                  
+                  let optionClass = "bg-gray-50 border-gray-200 text-gray-600"; // default
+                  
+                  if (isActualAnswer) {
