@@ -100,3 +100,37 @@ const TopicPage = () => {
                       : 'border-gray-200 hover:border-gray-300 text-gray-600'
                   } ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
+                  <input
+                    type="radio"
+                    name="quizSize"
+                    value={size}
+                    checked={quizSize === size}
+                    onChange={() => !isDisabled && setQuizSize(size)}
+                    disabled={isDisabled}
+                    className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 mr-3"
+                  />
+                  <span className="font-medium">{size} Questions</span>
+                </label>
+              );
+            })}
+          </div>
+          {totalQuestions < 10 && totalQuestions > 0 && (
+            <p className="text-sm text-amber-600 mt-2">
+              Note: Only {totalQuestions} questions available. The check will use all of them.
+            </p>
+          )}
+        </div>
+
+        <button
+          onClick={handleStartQuiz}
+          disabled={totalQuestions === 0}
+          className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-sm transition-colors text-lg"
+        >
+          Start Check
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default TopicPage;
