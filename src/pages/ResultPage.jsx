@@ -109,3 +109,39 @@ const ResultPage = () => {
                   let optionClass = "bg-gray-50 border-gray-200 text-gray-600"; // default
                   
                   if (isActualAnswer) {
+                    optionClass = "bg-green-50 border-green-200 text-green-800 font-medium";
+                  } else if (isUserPick && !isCorrect) {
+                    optionClass = "bg-red-50 border-red-200 text-red-800";
+                  }
+
+                  return (
+                    <div 
+                      key={optIdx} 
+                      className={`px-4 py-3 border rounded-lg flex items-center ${optionClass}`}
+                    >
+                      <div className="flex-1">{option}</div>
+                      {isActualAnswer && <div className="text-xs font-bold uppercase tracking-wider text-green-600 ml-2">Correct Answer</div>}
+                      {isUserPick && !isCorrect && <div className="text-xs font-bold uppercase tracking-wider text-red-500 ml-2">Your Answer</div>}
+                    </div>
+                  );
+                })}
+                {notAnswered && (
+                  <div className="text-sm text-amber-600 font-medium mt-2">
+                    You did not answer this question.
+                  </div>
+                )}
+              </div>
+
+              <div className="pl-6 pt-4 border-t border-gray-50">
+                <div className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-1">Explanation</div>
+                <p className="text-gray-700">{q.explanation}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default ResultPage;
