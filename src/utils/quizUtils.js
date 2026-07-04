@@ -27,3 +27,18 @@ export async function loadTopicData(technologyId, topicId) {
 
 /**
  * Calculates the score based on the user's answers and the original questions.
+ */
+export function calculateScore(questions, userAnswers) {
+  let correct = 0;
+  let wrong = 0;
+  
+  questions.forEach(q => {
+    if (userAnswers[q.id] === q.answer) {
+      correct++;
+    } else if (userAnswers[q.id] !== undefined) {
+      wrong++;
+    }
+  });
+
+  return { correct, wrong, total: questions.length };
+}
