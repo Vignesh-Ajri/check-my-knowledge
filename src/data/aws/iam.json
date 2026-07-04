@@ -1,30 +1,806 @@
 {
-    "title": "Identity and Access Management",
-    "description": "Manage users, groups, permissions and authentication.",
-    "questions": [
-        {
-            "id": 1,
-            "type": "mcq",
-            "question": "Which AWS service manages permissions?",
-            "options": [
-                "EC2",
-                "IAM",
-                "S3",
-                "Lambda"
-            ],
-            "answer": 1,
-            "explanation": "IAM manages authentication and authorization."
-        },
-        {
-            "id": 2,
-            "type": "truefalse",
-            "question": "IAM is a regional service.",
-            "options": [
-                "True",
-                "False"
-            ],
-            "answer": 1,
-            "explanation": "IAM is a global AWS service."
-        }
-    ]
+  "title": "AWS IAM Mastery Quiz",
+  "description": "Test your knowledge of AWS Identity and Access Management (IAM) — users, groups, roles, policies, and security best practices.",
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "question": "What does IAM stand for in AWS?",
+      "options": ["Internet Access Management", "Identity and Access Management", "Instance Access Model", "Internal Authentication Module"],
+      "answer": 1,
+      "explanation": "IAM stands for Identity and Access Management, the AWS service for controlling who can do what in your account."
+    },
+    {
+      "id": 2,
+      "type": "truefalse",
+      "question": "IAM is a global service, not tied to a specific AWS region.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "IAM is global — users, groups, roles, and policies apply across all regions in the account."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "question": "By default, when you create a new IAM user, what permissions do they have?",
+      "options": ["Full admin access", "Read-only access", "No permissions at all", "Access only to S3"],
+      "answer": 2,
+      "explanation": "New IAM users have zero permissions by default until policies are explicitly attached."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "question": "Which IAM entity is best suited for granting temporary permissions to an AWS service like Lambda?",
+      "options": ["IAM User", "IAM Group", "IAM Role", "IAM Policy"],
+      "answer": 2,
+      "explanation": "IAM Roles provide temporary credentials and are the standard way to grant permissions to AWS services."
+    },
+    {
+      "id": 5,
+      "type": "truefalse",
+      "question": "An IAM group can contain other IAM groups.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "IAM groups cannot be nested — a group can only contain users, not other groups."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "question": "What is the recommended best practice for the AWS root user?",
+      "options": ["Use it for daily administrative tasks", "Share its credentials with the whole team", "Lock it away, enable MFA, and avoid using it for routine tasks", "Delete it entirely"],
+      "answer": 2,
+      "explanation": "The root user has unrestricted access, so AWS recommends enabling MFA on it and using IAM users/roles for everyday work instead."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "question": "Which of the following is NOT a valid type of IAM policy?",
+      "options": ["Identity-based policy", "Resource-based policy", "Permissions boundary", "Network-based policy"],
+      "answer": 3,
+      "explanation": "There is no such thing as a 'network-based policy' in IAM. Network access control is handled by VPC security groups/NACLs, a separate service."
+    },
+    {
+      "id": 8,
+      "type": "truefalse",
+      "question": "IAM policies are written in JSON format.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "IAM policies are JSON documents consisting of Effect, Action, Resource, and optionally Condition elements."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "question": "In an IAM policy, what does the 'Effect' element specify?",
+      "options": ["The AWS region affected", "Whether to Allow or Deny the action", "The cost impact", "The number of resources affected"],
+      "answer": 1,
+      "explanation": "The Effect element is either 'Allow' or 'Deny', determining the outcome of the statement."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "question": "If a user has one policy that explicitly allows an action and another policy that explicitly denies the same action, what is the result?",
+      "options": ["Allow wins", "Deny wins", "AWS throws an error", "The most recently attached policy wins"],
+      "answer": 1,
+      "explanation": "In IAM policy evaluation logic, an explicit Deny always overrides any Allow."
+    },
+    {
+      "id": 11,
+      "type": "truefalse",
+      "question": "By default, all requests in IAM are implicitly denied unless explicitly allowed.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "IAM follows a default-deny model — everything is denied unless a policy explicitly allows it."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "question": "What is the difference between an AWS Managed Policy and a Customer Managed Policy?",
+      "options": ["Managed policies can't be attached to roles", "AWS Managed Policies are created and maintained by AWS; Customer Managed Policies are created and maintained by the account owner", "Customer Managed Policies are always more restrictive", "There is no difference"],
+      "answer": 1,
+      "explanation": "AWS Managed Policies are pre-built and maintained by AWS, while Customer Managed Policies are custom policies you create and control."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "question": "What is an inline policy?",
+      "options": ["A policy embedded directly into a single user, group, or role, not reusable elsewhere", "A policy that only applies to S3", "A deprecated policy type", "A policy that automatically updates"],
+      "answer": 0,
+      "explanation": "Inline policies are created and embedded directly into a single IAM identity and maintain a strict one-to-one relationship with it."
+    },
+    {
+      "id": 14,
+      "type": "truefalse",
+      "question": "A single IAM role can be assumed by multiple different users or services.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Roles are meant to be assumed by many trusted entities (users, services, or accounts) as defined by their trust policy."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "question": "What is the purpose of a 'trust policy' on an IAM role?",
+      "options": ["It defines what actions the role can perform", "It defines who (which principal) is allowed to assume the role", "It sets the billing limits for the role", "It encrypts the role's credentials"],
+      "answer": 1,
+      "explanation": "A trust policy (resource-based policy on the role) specifies which principals are permitted to assume that role."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "question": "Which AWS service is used to generate temporary security credentials for IAM roles?",
+      "options": ["AWS KMS", "AWS STS (Security Token Service)", "AWS Config", "AWS CloudTrail"],
+      "answer": 1,
+      "explanation": "AWS STS issues temporary, limited-privilege credentials when a role is assumed."
+    },
+    {
+      "id": 17,
+      "type": "truefalse",
+      "question": "Temporary credentials issued by STS never expire.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "Temporary credentials always have an expiration, typically ranging from 15 minutes to 36 hours depending on configuration."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "question": "What is a 'permissions boundary' in IAM?",
+      "options": ["A hard limit on the maximum permissions an identity-based policy can grant to a user or role", "A firewall rule for IAM API calls", "A limit on the number of policies attached", "A geographic restriction on IAM users"],
+      "answer": 0,
+      "explanation": "A permissions boundary sets the maximum permissions an IAM entity can have, regardless of what its attached policies allow."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "question": "Which of these best describes MFA in the context of IAM?",
+      "options": ["A billing alert system", "An extra layer of authentication requiring a second factor beyond password", "A method to encrypt S3 buckets", "A type of IAM policy"],
+      "answer": 1,
+      "explanation": "Multi-Factor Authentication (MFA) requires a second verification factor (like a virtual MFA device or hardware token) in addition to a password."
+    },
+    {
+      "id": 20,
+      "type": "truefalse",
+      "question": "IAM access keys consist of an Access Key ID and a Secret Access Key.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Access keys are a pair: a public Access Key ID and a Secret Access Key that must be kept confidential."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "question": "What should you do if you suspect an IAM user's access keys have been compromised?",
+      "options": ["Ignore it, IAM auto-rotates keys", "Immediately deactivate or delete the compromised keys and issue new ones", "Change the user's password only", "Delete the entire AWS account"],
+      "answer": 1,
+      "explanation": "Compromised access keys should be deactivated/deleted immediately and replaced with new ones to prevent unauthorized access."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "question": "Which IAM feature lets you enforce rules like minimum password length and requiring special characters?",
+      "options": ["Access Analyzer", "Password Policy", "Permissions Boundary", "Credential Report"],
+      "answer": 1,
+      "explanation": "The account-wide IAM Password Policy lets you set rules such as minimum length, complexity, and expiration for user passwords."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "question": "What is the maximum number of IAM policies (managed) that can typically be attached to a single IAM role?",
+      "options": ["1", "5", "10", "Unlimited, only limited by policy size quotas"],
+      "answer": 2,
+      "explanation": "By default, up to 10 managed policies can be attached to a role (this is a soft quota that can sometimes be increased)."
+    },
+    {
+      "id": 24,
+      "type": "truefalse",
+      "question": "IAM Access Analyzer can help identify resources shared with external entities outside your AWS account.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "IAM Access Analyzer scans resource policies to find and report unintended external access to your resources."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "question": "What is a 'service-linked role'?",
+      "options": ["A role that any user can freely modify", "A predefined role linked directly to a specific AWS service to perform actions on your behalf", "A role only usable in one region", "A role that never expires and can't be deleted"],
+      "answer": 1,
+      "explanation": "Service-linked roles are predefined by AWS services with a fixed set of permissions the service needs to perform tasks on your behalf."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "question": "In an IAM policy ARN pattern, what does 'arn:aws:iam::123456789012:user/John' represent?",
+      "options": ["A role named John in account 123456789012", "A user named John in account 123456789012", "A group named John", "A policy named John"],
+      "answer": 1,
+      "explanation": "The 'user/' resource type in the ARN indicates this identifies an IAM user resource named John."
+    },
+    {
+      "id": 27,
+      "type": "truefalse",
+      "question": "The wildcard character '*' can be used in IAM policy Action and Resource fields.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "The asterisk wildcard can represent 'all' actions or resources, e.g., 's3:*' or Resource: '*'."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "question": "What is the security risk of using 'Resource: *' combined with 'Action: *' and 'Effect: Allow' in a policy?",
+      "options": ["It has no risk, it's standard practice", "It grants unrestricted access to everything in the account, violating least privilege", "It only affects S3 buckets", "It automatically expires after a day"],
+      "answer": 1,
+      "explanation": "This combination grants full administrative access to all AWS actions on all resources, which violates the principle of least privilege."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "question": "What does the 'principle of least privilege' mean in IAM?",
+      "options": ["Granting the maximum permissions possible for convenience", "Granting only the minimum permissions necessary to perform a task", "Giving every user admin access by default", "Removing all permissions after 30 days"],
+      "answer": 1,
+      "explanation": "Least privilege means users/roles should only have the permissions essential to their job function, nothing more."
+    },
+    {
+      "id": 30,
+      "type": "truefalse",
+      "question": "IAM users can belong to multiple IAM groups simultaneously.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "A single IAM user can be a member of multiple groups, inheriting permissions from each."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "question": "What is the IAM Credential Report used for?",
+      "options": ["Tracking billing charges", "Listing all users and the status of their credentials (passwords, access keys, MFA)", "Monitoring network traffic", "Storing encrypted secrets"],
+      "answer": 1,
+      "explanation": "The credential report provides a downloadable list of all IAM users and details about the status of their various credentials for auditing purposes."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "question": "Which feature allows federated users (e.g., corporate Active Directory users) to access AWS without creating individual IAM users?",
+      "options": ["IAM Groups", "Identity Federation (via SAML/OIDC)", "Access Keys", "Permissions Boundaries"],
+      "answer": 1,
+      "explanation": "Identity federation lets external identity providers (SAML 2.0 or OIDC) grant temporary AWS access without needing dedicated IAM users."
+    },
+    {
+      "id": 33,
+      "type": "truefalse",
+      "question": "Cross-account access in AWS is commonly implemented using IAM roles rather than sharing IAM user credentials.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Cross-account access is best achieved by having a role in the target account that a trusted principal from another account can assume."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "question": "What does the 'Principal' element in a resource-based policy specify?",
+      "options": ["The action being performed", "The resource being accessed", "Who (which account, user, role, or service) the policy applies to", "The condition under which access is granted"],
+      "answer": 2,
+      "explanation": "The Principal element identifies the entity that is allowed or denied access in a resource-based policy."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "question": "Which of these is an example of a resource-based policy (not an identity-based policy)?",
+      "options": ["An IAM user policy", "An IAM group policy", "An S3 bucket policy", "A permissions boundary"],
+      "answer": 2,
+      "explanation": "S3 bucket policies are resource-based policies attached directly to the resource, specifying which principals can access it."
+    },
+    {
+      "id": 36,
+      "type": "truefalse",
+      "question": "Identity-based policies are attached to users, groups, or roles, while resource-based policies are attached to resources.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "This is the fundamental distinction: identity-based policies live on IAM identities; resource-based policies live on the resource itself."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "question": "What is the purpose of Condition elements in IAM policies?",
+      "options": ["To add comments to the policy", "To specify circumstances under which the policy statement is in effect (e.g., IP range, MFA presence, time)", "To define which region the policy applies to only", "To rename the policy"],
+      "answer": 1,
+      "explanation": "Conditions allow fine-grained control, such as requiring MFA, restricting by source IP, or limiting by date/time."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "question": "Which condition key is commonly used to require that a request be made using MFA?",
+      "options": ["aws:SourceIp", "aws:MultiFactorAuthPresent", "aws:CurrentTime", "aws:UserAgent"],
+      "answer": 1,
+      "explanation": "The aws:MultiFactorAuthPresent condition key checks whether the requester authenticated using MFA."
+    },
+    {
+      "id": 39,
+      "type": "truefalse",
+      "question": "You can attach an IAM policy directly to an EC2 instance itself, bypassing roles.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "Policies cannot be attached directly to a compute resource; instead, an IAM role (with an instance profile) is attached, and the policy is on the role."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "question": "What is an 'instance profile' in relation to IAM roles?",
+      "options": ["A billing report for EC2", "A container that passes an IAM role's credentials to a resource that needs it", "A type of IAM policy", "A security group"],
+      "answer": 1,
+      "explanation": "An instance profile is a wrapper that allows an IAM role to be associated with and used by a compute resource, delivering temporary credentials."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "question": "How many access keys can an IAM user have active at the same time (by default)?",
+      "options": ["1", "2", "3", "Unlimited"],
+      "answer": 1,
+      "explanation": "AWS allows up to 2 active access keys per user, which supports safe key rotation without downtime."
+    },
+    {
+      "id": 42,
+      "type": "truefalse",
+      "question": "It's a best practice to rotate IAM access keys regularly.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Regular rotation of access keys reduces the risk if a key is ever leaked or compromised."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "question": "What happens when you delete an IAM role that is still referenced by a running resource?",
+      "options": ["The resource is automatically deleted too", "The resource may lose the permissions the role provided", "AWS blocks the deletion entirely, always", "Nothing changes"],
+      "answer": 1,
+      "explanation": "If a role in use is deleted, any resource depending on it loses its associated permissions and could fail to authenticate."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "question": "What is the IAM Policy Simulator used for?",
+      "options": ["Simulating billing costs", "Testing and troubleshooting the effects of IAM policies before applying them", "Creating new AWS accounts", "Load-testing EC2 instances"],
+      "answer": 1,
+      "explanation": "The Policy Simulator lets you test whether a policy would allow or deny specific actions, helping to debug permission issues."
+    },
+    {
+      "id": 45,
+      "type": "truefalse",
+      "question": "You can use tags on IAM users and roles to control access using attribute-based access control (ABAC).",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "ABAC allows permissions based on tags on the principal and resource, offering a scalable alternative to role-per-team models."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "question": "What is the correct order of evaluation logic AWS uses when determining if a request is allowed?",
+      "options": ["Deny is evaluated first, then explicit allow, then default deny", "Explicit deny always overrides everything; otherwise if any applicable policy allows it, and there's no explicit deny, it's allowed; otherwise default deny applies", "Whichever policy was created first wins", "AWS randomly selects an outcome"],
+      "answer": 1,
+      "explanation": "AWS evaluates: explicit deny (always wins) > explicit allow (if no deny) > implicit/default deny (if nothing matches)."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "question": "What is the difference between an IAM Role and an IAM User in terms of long-term credentials?",
+      "options": ["Roles use temporary credentials, users can have long-term credentials like passwords/access keys", "Users always use temporary credentials", "Roles have permanent passwords", "There is no difference"],
+      "answer": 0,
+      "explanation": "Roles never have long-term credentials — they always issue short-lived temporary credentials via STS, unlike users."
+    },
+    {
+      "id": 48,
+      "type": "truefalse",
+      "question": "An IAM user can exist without being a member of any group.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Group membership is optional; a user can have permissions solely via directly attached policies."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "question": "Which of the following actions requires root user credentials and cannot be delegated to an IAM user, even with AdministratorAccess?",
+      "options": ["Creating an S3 bucket", "Changing the AWS account's support plan or closing the account", "Launching an EC2 instance", "Creating an IAM policy"],
+      "answer": 1,
+      "explanation": "Certain account-level tasks like closing the account, changing the support plan, or some billing settings require root credentials."
+    },
+    {
+      "id": 50,
+      "type": "mcq",
+      "question": "What is the correct term for the process of an entity (user, service, or application) obtaining temporary credentials by assuming a role?",
+      "options": ["Role Assumption", "Role Delegation", "Role Federation", "Role Provisioning"],
+      "answer": 0,
+      "explanation": "Assuming a role via STS's AssumeRole API is the standard mechanism to obtain that role's temporary permissions."
+    },
+    {
+      "id": 51,
+      "type": "truefalse",
+      "question": "IAM policies can only grant permissions; they cannot deny them.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "IAM policies can have Effect: Deny statements explicitly, in addition to Allow statements."
+    },
+    {
+      "id": 52,
+      "type": "mcq",
+      "question": "You want a Lambda function to read from a DynamoDB table. What is the recommended IAM approach?",
+      "options": ["Embed a static IAM user's access keys in the function code", "Attach an execution role to the Lambda function with the necessary DynamoDB permissions", "Give the Lambda function root access", "IAM doesn't apply to Lambda"],
+      "answer": 1,
+      "explanation": "Lambda functions should use an execution role granting only the specific permissions needed, following least privilege."
+    },
+    {
+      "id": 53,
+      "type": "mcq",
+      "question": "What does 'NotAction' do in an IAM policy statement?",
+      "options": ["It has no functional effect", "It matches every action except the ones listed", "It denies the listed actions permanently", "It only works with S3"],
+      "answer": 1,
+      "explanation": "NotAction is an advanced element that matches all actions except those explicitly listed, often used with Deny to restrict everything but a few actions."
+    },
+    {
+      "id": 54,
+      "type": "truefalse",
+      "question": "A user's effective permissions are the union of all applicable identity-based policies minus any explicit denies.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Permissions from multiple attached policies are combined (unioned), but any explicit Deny always removes that specific access."
+    },
+    {
+      "id": 55,
+      "type": "mcq",
+      "question": "What is the maximum session duration you can typically configure when assuming an IAM role via STS AssumeRole?",
+      "options": ["15 minutes fixed", "Up to 12 hours (configurable, default max)", "24 hours always", "Unlimited"],
+      "answer": 1,
+      "explanation": "The default maximum session duration for AssumeRole is up to 12 hours, though it can be configured between 1 and 12 hours on the role."
+    },
+    {
+      "id": 56,
+      "type": "mcq",
+      "question": "Which best describes an IAM 'Group'?",
+      "options": ["A collection of policies applied to a single resource", "A collection of IAM users that share the same set of permissions", "A billing construct for cost allocation", "A network boundary"],
+      "answer": 1,
+      "explanation": "IAM Groups are a convenient way to manage permissions for multiple users collectively rather than individually."
+    },
+    {
+      "id": 57,
+      "type": "truefalse",
+      "question": "You can log in to the AWS Management Console directly using an IAM role the same way you log in with an IAM user.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "Roles don't have login credentials; you must first sign in as a user (or federated identity) and then switch/assume the role."
+    },
+    {
+      "id": 58,
+      "type": "mcq",
+      "question": "What is the purpose of AWS IAM Identity Center (formerly AWS SSO)?",
+      "options": ["To manage EC2 instance types", "To provide centralized single sign-on access management across multiple AWS accounts and applications", "To encrypt IAM policies", "To monitor network latency"],
+      "answer": 1,
+      "explanation": "IAM Identity Center centralizes workforce identity and access management across AWS accounts and business applications."
+    },
+    {
+      "id": 59,
+      "type": "mcq",
+      "question": "Which statement about IAM policy variables (like ${aws:username}) is correct?",
+      "options": ["They allow dynamic policies that reference request context values, such as inserting a user's own name into a resource path", "They are used only for billing tags", "They cannot be used in Resource elements", "They only work with root accounts"],
+      "answer": 0,
+      "explanation": "Policy variables let you write a single reusable policy where values like the requester's username are substituted dynamically at evaluation time."
+    },
+    {
+      "id": 60,
+      "type": "truefalse",
+      "question": "Deleting an IAM user automatically removes them from any groups and detaches their policies.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "When an IAM user is deleted, AWS automatically removes their group memberships and detaches associated policies as part of user deletion."
+    },
+    {
+      "id": 61,
+      "type": "mcq",
+      "question": "What does it mean for an IAM policy to be 'versioned'?",
+      "options": ["Managed policies keep a history of versions, and you can roll back to a previous version", "Policies automatically expire after each version", "Only inline policies support versions", "Versioning refers to the AWS API version used"],
+      "answer": 0,
+      "explanation": "Customer managed policies support versioning, allowing you to keep up to 5 versions and roll back if needed."
+    },
+    {
+      "id": 62,
+      "type": "mcq",
+      "question": "If you want to grant a third-party SaaS vendor limited, auditable access to specific resources in your AWS account, what's the best practice?",
+      "options": ["Share your root credentials with them", "Create a cross-account IAM role with a restrictive trust policy and specific permissions, possibly using an external ID", "Create a permanent IAM user with an access key and share it", "Disable IAM entirely for that account"],
+      "answer": 1,
+      "explanation": "Cross-account roles with a trust policy (and an external ID condition to prevent the 'confused deputy' problem) are the secure standard for third-party access."
+    },
+    {
+      "id": 63,
+      "type": "truefalse",
+      "question": "The 'external ID' condition in a cross-account role trust policy helps prevent the confused deputy problem.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "External ID is a shared secret used in third-party access scenarios to ensure the role is only assumed in the intended context."
+    },
+    {
+      "id": 64,
+      "type": "mcq",
+      "question": "What's the difference between AWS managed policy 'AdministratorAccess' and 'PowerUserAccess'?",
+      "options": ["They are identical", "AdministratorAccess grants full access including IAM management; PowerUserAccess grants full access to AWS services except IAM/Organizations management", "PowerUserAccess is more permissive than AdministratorAccess", "AdministratorAccess only applies to billing"],
+      "answer": 1,
+      "explanation": "PowerUserAccess allows broad service access but explicitly excludes the ability to manage IAM users, groups, roles, and policies, unlike AdministratorAccess."
+    },
+    {
+      "id": 65,
+      "type": "mcq",
+      "question": "What is the term for the JSON policy element that lists the specific API operations a statement applies to?",
+      "options": ["Resource", "Action", "Effect", "Principal"],
+      "answer": 1,
+      "explanation": "The Action element specifies which API calls (e.g., 's3:GetObject') the policy statement governs."
+    },
+    {
+      "id": 66,
+      "type": "truefalse",
+      "question": "IAM roles can be assumed by users from a different AWS account than the one the role exists in.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "This is the basis of cross-account access — a role's trust policy can name a principal from another AWS account."
+    },
+    {
+      "id": 67,
+      "type": "mcq",
+      "question": "Which of these is a valid reason to use an inline policy instead of a managed policy?",
+      "options": ["When you want the policy to be reusable across many identities", "When you need a strict, exclusive one-to-one relationship between the policy and a single identity, ensuring it's deleted if the identity is deleted", "Inline policies support more actions than managed policies", "There is never a valid reason"],
+      "answer": 1,
+      "explanation": "Inline policies are useful when you want to guarantee the permissions are never accidentally reused or left attached elsewhere, since they're deleted with their identity."
+    },
+    {
+      "id": 68,
+      "type": "mcq",
+      "question": "What is the maximum length limit consideration when combining multiple policies for a single IAM entity?",
+      "options": ["There's no limit at all", "IAM enforces size quotas on managed and inline policy documents (character limits)", "Only 1 policy is allowed total", "Policies over 100 lines are automatically rejected"],
+      "answer": 1,
+      "explanation": "AWS enforces character-size quotas on policy documents (e.g., 6,144 characters for managed policies), which can require consolidating statements."
+    },
+    {
+      "id": 69,
+      "type": "truefalse",
+      "question": "You can require users to change their password on first login using an IAM password policy setting.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "The password policy includes an option to require a password reset upon a user's first sign-in."
+    },
+    {
+      "id": 70,
+      "type": "mcq",
+      "question": "What does the term 'principal' mean in IAM generally?",
+      "options": ["The main administrator of the account", "An entity that can make a request for an action on an AWS resource, such as a user, role, or service", "A type of encryption key", "The primary AWS region"],
+      "answer": 1,
+      "explanation": "A principal is any entity (user, role, federated user, or application) that can request actions on AWS resources."
+    },
+    {
+      "id": 71,
+      "type": "mcq",
+      "question": "Which IAM best practice reduces the blast radius if an application's credentials are leaked?",
+      "options": ["Granting the application AdministratorAccess so it always works", "Using an IAM role scoped to the minimum permissions the application actually needs", "Hardcoding root credentials in the code", "Disabling logging"],
+      "answer": 1,
+      "explanation": "Scoping the role to least privilege limits the potential damage of leaked credentials to only what that narrow policy allows."
+    },
+    {
+      "id": 72,
+      "type": "truefalse",
+      "question": "IAM supports enforcing that API requests only come from a specific range of IP addresses using policy conditions.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "The aws:SourceIp condition key can restrict access to requests originating from specified IP ranges."
+    },
+    {
+      "id": 73,
+      "type": "mcq",
+      "question": "Which of the following would you use to grant a mobile app's end-users direct, limited AWS access without creating IAM users for each of them?",
+      "options": ["IAM Groups", "Web Identity Federation (e.g., via Amazon Cognito)", "Root account sharing", "Service-linked roles"],
+      "answer": 1,
+      "explanation": "Web identity federation, commonly implemented via Amazon Cognito, lets app users authenticate with an external identity provider and assume a role for temporary AWS access."
+    },
+    {
+      "id": 74,
+      "type": "mcq",
+      "question": "What happens to an IAM user's active sessions if you delete the user while they are logged in?",
+      "options": ["Nothing, they can act indefinitely", "Their existing signed console session may continue briefly, but new authentication attempts will fail and API calls needing fresh validation are blocked", "The deletion is automatically reverted", "The user account is only disabled, not deleted"],
+      "answer": 1,
+      "explanation": "Deleting a user revokes their ability to authenticate going forward, though some already-established sessions can have residual effects depending on caching until they expire."
+    },
+    {
+      "id": 75,
+      "type": "truefalse",
+      "question": "A permissions boundary alone, with no identity-based policy, is enough to grant a user permissions.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "A permissions boundary only sets the maximum allowable permissions — it never grants permissions by itself. An identity-based policy must still grant the actual access."
+    },
+    {
+      "id": 76,
+      "type": "mcq",
+      "question": "Which of these is the correct format for a fully qualified IAM policy ARN referring to an AWS managed policy?",
+      "options": ["arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess", "arn:aws:s3:::AmazonS3ReadOnlyAccess", "arn:iam:aws:policy:AmazonS3ReadOnlyAccess", "policy:aws:AmazonS3ReadOnlyAccess"],
+      "answer": 0,
+      "explanation": "AWS managed policies use the special account field 'aws' in their ARN, e.g., arn:aws:iam::aws:policy/PolicyName."
+    },
+    {
+      "id": 77,
+      "type": "mcq",
+      "question": "What's the risk of granting 'iam:PassRole' broadly to a user?",
+      "options": ["No risk, it's a harmless read-only action", "It could allow the user to pass a highly privileged role to a service, potentially enabling privilege escalation", "It only affects billing reports", "It automatically disables MFA"],
+      "answer": 1,
+      "explanation": "iam:PassRole lets a user assign roles to services; if granted too broadly alongside service-launch permissions, it can enable privilege escalation to more powerful roles."
+    },
+    {
+      "id": 78,
+      "type": "truefalse",
+      "question": "You should avoid using your AWS root account's access keys for programmatic access in applications.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Root access keys are a major security risk since the root user has unrestricted account access; IAM roles/users should be used instead."
+    },
+    {
+      "id": 79,
+      "type": "mcq",
+      "question": "What does the IAM console 'Access Advisor' tab on a user or role show?",
+      "options": ["The user's billing history", "The services the principal has permission to access and when they were last actually used", "A list of open support tickets", "The user's password strength score"],
+      "answer": 1,
+      "explanation": "Access Advisor shows service-level permission usage data, helping identify unused permissions that can be safely revoked."
+    },
+    {
+      "id": 80,
+      "type": "mcq",
+      "question": "Which of the following is true about IAM users created without console access enabled?",
+      "options": ["They can never be given console access later", "They can still have programmatic access via access keys, just no password/console login", "They are automatically deleted after 90 days", "They cannot be added to groups"],
+      "answer": 1,
+      "explanation": "Console access and programmatic access are independent; a user can have only access keys (no password) for API/CLI/SDK use."
+    },
+    {
+      "id": 81,
+      "type": "truefalse",
+      "question": "A group itself can be a 'Principal' referenced directly inside a resource-based policy like an S3 bucket policy.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "IAM Groups cannot be specified as a Principal in a policy — only users, roles, and accounts (and services/federated identities) can be principals."
+    },
+    {
+      "id": 82,
+      "type": "mcq",
+      "question": "What's a common use case for 'Session Policies' passed during an AssumeRole call?",
+      "options": ["To permanently change the role's permissions", "To further restrict the permissions of the temporary session below what the role's own policy allows", "To increase the role's permissions beyond its policy", "To rename the role"],
+      "answer": 1,
+      "explanation": "Session policies can only further limit (never expand) the permissions granted by the role's identity-based and resource-based policies for that specific session."
+    },
+    {
+      "id": 83,
+      "type": "mcq",
+      "question": "Which IAM element would you use to restrict access to only requests made during specific business hours?",
+      "options": ["Effect", "Resource", "Condition using aws:CurrentTime", "Principal"],
+      "answer": 2,
+      "explanation": "Date/time conditions like aws:CurrentTime can restrict when a policy statement's permissions are valid."
+    },
+    {
+      "id": 84,
+      "type": "truefalse",
+      "question": "You can enable MFA for the AWS root user just like you can for regular IAM users.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Enabling MFA on the root user is strongly recommended by AWS as one of the first security steps for any account."
+    },
+    {
+      "id": 85,
+      "type": "mcq",
+      "question": "What type of MFA device does AWS explicitly support alongside virtual MFA apps?",
+      "options": ["Only email-based codes", "Hardware MFA devices (e.g., FIDO security keys, hardware TOTP tokens)", "SMS is the only supported method", "AWS doesn't support hardware MFA"],
+      "answer": 1,
+      "explanation": "AWS supports virtual MFA apps, hardware TOTP tokens, and FIDO security keys (like YubiKeys) as MFA options."
+    },
+    {
+      "id": 86,
+      "type": "mcq",
+      "question": "In terms of IAM policy structure, what is the top-level required element that wraps all policy statements?",
+      "options": ["\"Version\" and \"Statement\"", "\"Header\" and \"Body\"", "\"Rules\"", "\"Config\""],
+      "answer": 0,
+      "explanation": "Every IAM policy JSON document requires a Version (policy language version, typically '2012-10-17') and a Statement array."
+    },
+    {
+      "id": 87,
+      "type": "truefalse",
+      "question": "A single policy statement can contain multiple actions and multiple resources.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "A statement's Action and Resource elements can each be arrays containing multiple values."
+    },
+    {
+      "id": 88,
+      "type": "mcq",
+      "question": "What's the recommended way to grant temporary elevated access to a developer for a specific incident, without permanently changing their permissions?",
+      "options": ["Give them the root password", "Have them assume a time-limited IAM role with the needed elevated permissions for the incident", "Permanently attach AdministratorAccess to their user", "Disable IAM logging during the incident"],
+      "answer": 1,
+      "explanation": "Using a role that's assumed only when needed (with expiring temporary credentials) is the secure, auditable way to grant break-glass access."
+    },
+    {
+      "id": 89,
+      "type": "mcq",
+      "question": "Which of these correctly distinguishes 'authentication' from 'authorization' in IAM?",
+      "options": ["They are the same concept", "Authentication verifies who you are; authorization determines what you're allowed to do", "Authorization verifies who you are; authentication determines what you can do", "Neither applies to IAM"],
+      "answer": 1,
+      "explanation": "Authentication confirms identity (e.g., via password/MFA); authorization (via policies) governs what actions that identity can perform."
+    },
+    {
+      "id": 90,
+      "type": "truefalse",
+      "question": "IAM policies can restrict access based on whether a request was made over HTTPS versus plain HTTP.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "The aws:SecureTransport condition key lets you require that requests be made using SSL/TLS (HTTPS)."
+    },
+    {
+      "id": 91,
+      "type": "mcq",
+      "question": "What's a key benefit of using IAM roles for applications running on AWS compute services instead of storing access keys in configuration files?",
+      "options": ["Roles are cheaper", "Roles provide automatically rotated, temporary credentials, eliminating the risk of long-lived leaked keys", "Roles allow unlimited permissions", "There is no real benefit"],
+      "answer": 1,
+      "explanation": "Roles avoid embedding static long-term secrets in code/config, since credentials are dynamically issued and rotated by AWS automatically."
+    },
+    {
+      "id": 92,
+      "type": "mcq",
+      "question": "If an IAM policy has no explicit Resource restriction (just '*') but is attached only to a role assumable solely within one account, is cross-account access still prevented?",
+      "options": ["No, the wildcard automatically opens it to everyone", "Yes, because the role's trust policy independently controls who can assume it, separate from what the permissions policy allows once assumed", "Resource wildcards always override trust policies", "This scenario is not possible in IAM"],
+      "answer": 1,
+      "explanation": "The trust policy (who can assume the role) and the permissions policy (what the role can do once assumed) are separate controls; a wildcard resource in the permissions policy doesn't affect who's allowed to assume the role."
+    },
+    {
+      "id": 93,
+      "type": "truefalse",
+      "question": "You can attach a resource-based policy directly to an IAM role to control who can assume it, instead of using a trust policy.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explanation": "The trust policy IS the resource-based policy on a role — they are the same concept, not separate alternatives, and is the only way to define who may assume a role."
+    },
+    {
+      "id": 94,
+      "type": "mcq",
+      "question": "What is 'privilege escalation' in the context of IAM security?",
+      "options": ["A billing feature to increase spending limits", "A situation where a user exploits misconfigured permissions to gain greater access than intended", "The process of promoting an IAM user to root", "A type of MFA device"],
+      "answer": 1,
+      "explanation": "Privilege escalation occurs when overly permissive IAM policies (e.g., allowing iam:CreatePolicyVersion or iam:PassRole broadly) let a user gain unintended elevated access."
+    },
+    {
+      "id": 95,
+      "type": "mcq",
+      "question": "Which of the following actions would typically require the 'iam:CreateUser' permission?",
+      "options": ["Launching an EC2 instance", "Creating a new IAM user in the account", "Uploading a file to S3", "Creating a VPC"],
+      "answer": 1,
+      "explanation": "iam:CreateUser is the specific IAM action required to create a new IAM user identity."
+    },
+    {
+      "id": 96,
+      "type": "truefalse",
+      "question": "IAM supports 'tag-based' access control where policies can allow or deny actions based on tags attached to the principal or resource.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "This is Attribute-Based Access Control (ABAC), using condition keys like aws:ResourceTag and aws:PrincipalTag."
+    },
+    {
+      "id": 97,
+      "type": "mcq",
+      "question": "What does 'Deny by default' mean when no policy explicitly addresses a requested action?",
+      "options": ["The action is automatically allowed", "The action is implicitly denied", "AWS asks the user to confirm", "The action is logged but allowed anyway"],
+      "answer": 1,
+      "explanation": "If no applicable policy statement explicitly allows an action, IAM implicitly denies it by default."
+    },
+    {
+      "id": 98,
+      "type": "mcq",
+      "question": "Which of these is generally considered a poor IAM security practice?",
+      "options": ["Enabling MFA for all users", "Using groups to assign permissions", "Sharing a single IAM user account among multiple team members", "Rotating credentials regularly"],
+      "answer": 2,
+      "explanation": "Sharing IAM credentials among multiple people removes accountability and traceability, making it a poor security practice; each person should have their own identity."
+    },
+    {
+      "id": 99,
+      "type": "truefalse",
+      "question": "You can restrict an IAM policy so that a user can only manage their own access keys and not those of other users.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explanation": "Using policy variables like ${aws:username} in the Resource element, you can scope self-service permissions to only the requester's own IAM resources."
+    },
+    {
+      "id": 100,
+      "type": "mcq",
+      "question": "Which is the correct relationship between an IAM policy and an IAM role?",
+      "options": ["A role IS a policy", "A role is an identity that policies (permissions and trust) are attached to, granting it specific access when assumed", "Policies replace the need for roles entirely", "Roles can only exist without any policies attached"],
+      "answer": 1,
+      "explanation": "A role is an IAM identity; policies (both a trust policy and one or more permissions policies) are attached to it to define who can assume it and what it can do."
+    }
+  ]
 }
