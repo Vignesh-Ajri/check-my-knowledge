@@ -12,3 +12,18 @@ export function shuffleArray(array) {
 
 /**
  * Loads the topic data dynamically.
+ */
+export async function loadTopicData(technologyId, topicId) {
+  try {
+    // Dynamic import for Vite
+    // Note: Vite will statically analyze this and create chunks for all JSON files in data directory
+    const module = await import(`../data/${technologyId}/${topicId}.json`);
+    return module.default;
+  } catch (error) {
+    console.error("Failed to load topic data:", error);
+    return null;
+  }
+}
+
+/**
+ * Calculates the score based on the user's answers and the original questions.
